@@ -1,0 +1,123 @@
+.finder{color:var(--navy);min-width:0}
+main:has(.finder[data-home="0"]) .banner .wrap{padding-block:34px}
+main:has(.finder[data-home="0"]) .section{padding-block:36px 72px}
+.efTop,.efBar,.efKey{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+.efTop>strong{font-size:26px;letter-spacing:-.03em}
+.efSearch{margin-left:auto;display:flex;width:min(100%,470px)}
+.efSearch input{flex:1;min-width:0;font-size:16px;border-right:0}
+.efSearch button{flex:none}
+.efKey{font-size:14px;margin:20px 0 4px}
+.efKey span:before{content:"";display:inline-block;width:13px;height:13px;margin-right:7px;background:var(--navy);vertical-align:-1px}
+.efKey span:nth-child(2):before{background:#dce3ea}
+.efKey span:last-child:before{background:var(--gold)}
+.efGuide,.efProducts small{color:#495b70;font-size:13px}
+.efScroll{overflow:auto;overscroll-behavior-inline:contain;padding:5px;margin:8px -5px 20px}
+.efGrid{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:4px;min-width:860px;text-align:center;align-items:stretch;font-size:12px;color:#526478}
+.atom{display:flex;flex-direction:column;gap:0;position:relative;height:clamp(50px,4.55vw,66px);line-height:1.1;color:white;background:var(--navy);border:1px solid transparent;transition:none}
+.atom small{font:11px Arial;position:absolute;left:4px;top:2px}
+.atom b{font-size:clamp(16px,1.45vw,22px);margin-top:7px}
+.atom span{max-width:96%;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-weight:400;font-size:10px;margin-top:2px}
+.atom:disabled{background:#e6ebf1;color:#455568;opacity:1;cursor:default}
+.atom:enabled:after{content:"";position:absolute;width:5px;height:5px;background:var(--gold);top:5px;right:5px}
+.atom[aria-pressed=true]{background:var(--gold);color:var(--navy);border-color:var(--navy)}
+.atom[aria-pressed=true]:after{background:var(--navy)}
+.atom:enabled:hover,.atom:focus-visible{outline:2px solid var(--dark-gold);outline-offset:0}
+.efSeries,.efFamily{display:grid;place-items:center;font-size:11px;color:#425773}
+.efSeries{grid-column:3;border:1px dashed #8194a7}
+.efFamily{grid-column:1/3;font-weight:600}
+.efGrid [style*="grid-row:9"]{margin-top:12px}
+.efBar{border-block:1px solid #becbd9;padding:10px 0}
+.efBar strong{font-size:clamp(16px,1.45vw,21px)}
+.efCatalog{margin-left:auto}
+.efClear,.efExpand{color:var(--dark-gold);}
+.efProducts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px}
+.efProducts article{display:flex;align-items:center;gap:16px;border-bottom:1px solid #ced7e2;padding:18px 0}
+.efProducts a,.efProducts small,.efProducts strong{display:block}
+.efProducts a{font-weight:600}
+.efProducts svg{vertical-align:middle}
+.efProducts img,.efProducts article>b{width:96px;height:72px;object-fit:contain;object-position:center;background:white;border:1px solid var(--border);box-sizing:border-box;flex:none;display:grid;place-items:center}
+#efHits{max-height:210px;overflow:auto;margin-top:12px;background:white;border:1px solid #b3bdca;padding:8px 12px}
+#efHits button,#efHits span{display:flex;justify-content:flex-start;min-height:44px;align-items:center;font-size:14px;width:100%;text-align:left;padding:0 8px}
+#efHits button:hover{background:var(--off)}
+.efList{width:100%;margin-top:12px;background:white;color:var(--navy)}
+#efHits a{display:block;padding:10px 0}
+@media(max-width:1150px){.atom span{display:none}.efProducts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.efTop{gap:8px 16px}.efSearch{width:100%;order:3}.efKey{gap:8px 12px}.efMore{margin-right:auto}.efBar{gap:4px 14px}.efSearch input{padding:8px;font-size:14px}.efSearch button{padding-inline:12px}.efCatalog{margin-left:0}.efProducts{grid-template-columns:1fr}.efGrid{gap:3px}.efGuide{margin-block:8px}.efExpand{display:flex;margin-block:8px}}
+/* Hybrid Finder. Keep the periodic grid's coordinate system independent. */
+.finder .efHeading,.finder .efModes{display:flex;align-items:center;gap:10px 24px;flex-wrap:wrap}
+.finder .efIntro{color:#455568;font-size:15px}
+.finder .efIntro strong{color:var(--navy);margin-right:12px}
+.finder .efTop{justify-content:space-between;row-gap:6px}
+.finder[data-home="0"] .efIntro{order:-1}
+.finder .efModes{border-bottom:1px solid #bbc9d6;gap:0;margin:16px 0 12px;flex-wrap:nowrap}
+.finder .efModes button{padding:8px 20px;line-height:1.35;border-bottom:3px solid transparent;color:#455568}
+.finder .efModes button[aria-pressed=true]{border-color:var(--gold);color:var(--navy);font-weight:700;background:#f5f7fa}
+.finder #efTiles{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:6px;margin:16px 0 20px}
+.finder .efTile{position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;min-width:0;background:var(--navy);color:white;padding:17px 2px 8px;line-height:1.15;border:1px solid var(--navy)}
+.finder .efTile small,.finder .efTile em{position:absolute;top:4px;font-size:12px;line-height:16px;font-variant-numeric:tabular-nums}
+.finder .efTile small{left:6px}
+.finder .efTile em{right:5px;font-weight:700;font-style:normal;background:#304765;color:#fff;min-width:18px;padding-inline:3px}
+.finder .efTile b{font-size:26px;letter-spacing:-.02em}
+.finder .efTile span{max-width:100%;white-space:normal;text-align:center;text-wrap:balance;word-break:break-all;font-size:13px;margin-top:3px}
+.finder .efTile[aria-pressed=true]{background:var(--gold);color:var(--navy)}
+.finder .efTile[aria-pressed=true] em{background:var(--navy)}
+.finder .efTile:hover{border-color:var(--gold)}
+.finder :is(.efTile,.atom,.efModes button):focus-visible{outline:3px solid var(--dark-gold);outline-offset:2px;z-index:1}
+.finder .efProducts article>div{min-width:0;overflow-wrap:anywhere}
+.finder .efMore{color:var(--dark-gold)}
+.finder .efExpand{min-height:44px}
+.finder .efBar strong{overflow-wrap:anywhere;text-wrap:balance}
+.finder[data-home="1"] .efProducts article{padding:12px 0}
+@media(max-width:1199px){
+ .finder #efTiles{grid-template-columns:repeat(auto-fill,minmax(80px,1fr))}
+ .finder .efSearch{width:min(100%,390px)}
+}
+@media(max-width:900px){
+ .finder .efSearch,.finder .efHeading{width:100%}
+ .finder .efHeading{justify-content:space-between;gap:0 10px}
+ .finder .efMore{margin:0}
+ .finder .efIntro{font-size:14px}
+ .finder .efSearch input{font-size:16px}
+ .finder .efModes button{flex:1;padding:8px 4px}
+ .finder[data-home="1"] .efProducts article{padding:7px 0;gap:10px}
+ .finder[data-home="1"] .efProducts article>div{flex:1}
+ .finder[data-home="1"] .efProducts :is(a,strong,small){grid-column:1;line-height:1.35}
+ .finder[data-home="1"] .efProducts small:first-child{display:none}
+ .finder[data-home="1"] .efProducts :is(img,article>b){width:56px;height:44px}
+ .finder[data-home="1"] .efBar{padding:6px 0;justify-content:space-between;gap:0 6px}
+ .finder[data-home="1"] .efBar strong{font-size:15px;width:100%}
+ .finder[data-home="1"] .efBar :is(button,a){font-size:13px;min-height:44px}
+}
+@media(max-width:767px){
+ #explorer:has(.finder) .section{padding-block:26px}
+ .finder #efTiles{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:10px 0}
+ .finder .efTile{padding:17px 2px 6px}
+ .finder .efTile b{font-size:22px}
+ .finder .efTile span{font-size:12px}
+ .finder .efTools{display:flex;align-items:center;gap:10px}
+ .finder .efTools:not(:has(.efExpand[hidden])){margin-bottom:10px}
+ .finder .efTools .efExpand{flex:1;min-width:0;margin:0;line-height:1.35}
+ .finder .efTools .efList{width:49%;margin:0;min-width:0;padding:8px}
+ .finder[data-home="1"] .efProducts article a svg{display:none}
+
+ .finder[data-home="1"] .efSearch input{font-size:14px}
+ .finder .efSearch button{padding-inline:8px}
+ .finder .efTile small{left:4px}
+ .finder .efTile em{right:3px}
+ .finder .efHeading .text-link{min-height:44px}
+ .finder .efList{font-size:16px;min-height:44px;margin-top:8px}
+}
+@media(max-width:555px){
+ .finder #efTiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .finder .efIntro strong{display:block}
+ .finder[data-home="1"] .efIntro{font-size:13px;line-height:1.4}
+ .finder[data-home="1"] .efProducts :is(a,strong){font-size:14px}
+}
+@media(max-width:359px){
+ .finder .efTile span{font-size:11px}
+ .finder .efTools{flex-direction:column;gap:0}
+ .finder .efTools .efList{width:100%}
+}
+
+
+.finder .efMore:hover,.efClear:hover,.efExpand:hover,#efHits a:hover{color:var(--navy)}

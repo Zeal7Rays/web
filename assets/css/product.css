@@ -1,0 +1,50 @@
+.productPage{padding-block:24px 64px}
+:where(.productPage) .trail{font-size:14px;color:#506177;display:flex;gap:10px;flex-wrap:wrap;margin-bottom:34px}
+:where(.productPage) .trail span{color:var(--navy);font-weight:600}
+:where(.productPage) .product-profile{display:grid;grid-template-columns:48fr 52fr;gap:clamp(24px,5vw,80px);margin-bottom:40px}
+:where(.productPage) .product-profile>*,:where(.productPage) .technical>*{min-width:0}
+:where(.productPage) #enlarge,:where(.productPage) .thumbs a{display:grid;place-items:center;aspect-ratio:4/3;background:var(--off);border:1px solid #d5dbe2;position:relative;overflow:hidden}
+:where(.productPage) #enlarge{cursor:zoom-in}
+:where(.productPage) #enlarge span{position:absolute;right:0;bottom:0;font-size:13px;background:white;padding:10px}
+:where(.productPage) #enlarge img,:where(.productPage) .thumbs img{position:absolute;max-width:100%;max-height:100%;object-fit:contain}
+:where(.productPage) .thumbs{display:flex;align-items:center;gap:8px;overflow:auto}
+:where(.productPage) .thumbs a{flex:0 0 clamp(59px,7vw,94px)}
+:where(.productPage) .thumbs a[aria-current]{border:2px solid var(--dark-gold)}
+:where(.productPage) .thumbs button{font-size:28px}
+:where(.productPage) #caption,:where(.productPage) figcaption,:where(.productPage) .source,:where(.productPage) .caution{font-size:14px;color:#536276;padding-block:12px}
+:where(.productPage) .identity{padding-top:12px}
+:where(.productPage) .family{font-size:13px;letter-spacing:.09em;text-transform:uppercase;font-weight:bold;color:var(--dark-gold)}
+:where(.productPage) .identity h1{margin-top:14px;font-size:clamp(32px,3.5vw,52px);line-height:1.12}
+:where(.productPage) .identity h1:after{content:"";display:block;width:56px;height:3px;background:var(--gold);margin:24px 0}
+:where(.productPage) .symbols{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-weight:600}
+:where(.productPage) .symbols span{display:inline-block;background:var(--navy);color:white;padding:6px 14px;font-size:22px}
+:where(.productPage) .symbols sup{font-size:12px;color:#efd573}
+:where(.productPage) .identity dl{display:grid;grid-template-columns:36% 1fr;margin-block:18px 0}
+:where(.productPage) .identity dt,:where(.productPage) .identity dd{padding:10px 0;border-bottom:1px solid var(--border);margin:0}
+:where(.productPage) .identity dt{color:#526071}
+:where(.productPage) .identity dd,:where(.productPage) .keyValues{font-weight:600}
+:where(.productPage) .identity .btn,:where(.productPage) #gradeControl{margin-top:20px}
+:where(.productPage) #gradeControl{display:flex;gap:16px;align-items:center;margin-bottom:12px}
+:where(.productPage) #grade{min-width:0}
+:where(.productPage) .anchors{display:flex;overflow:auto;white-space:nowrap;gap:26px;border-block:1px solid #c6ced8}
+:where(.productPage) .anchors a{display:block;padding:17px 0;font-size:15px;font-weight:600}
+:where(.productPage) .anchors a[aria-current]{border-bottom:3px solid var(--gold)}
+:where(.productPage) .technical{display:grid;grid-template-columns:28% 1fr;gap:32px;padding-block:40px;border-bottom:1px solid #d5dbe2;scroll-margin-top:12px}
+:where(.productPage) .technical h2{font-size:clamp(22px,2vw,30px)}
+:where(.productPage) .technical p{max-width:78ch}
+:where(.productPage) .technical figure{margin:12px 0}
+:where(.productPage) .technical img{max-width:100%;max-height:520px}
+:where(.productPage) .technical caption{text-align:left;padding:8px 0;font-size:14px;font-weight:600}
+:where(.productPage) .technical table{min-width:450px}
+:where(.productPage) .technical th:not(:first-child){text-align:right}
+:where(.productPage) .technical tbody th{background:inherit;color:inherit;font-weight:500}
+:where(.productPage) .technical td{text-align:right;color:var(--text)}
+:where(.productPage) .technical th,:where(.productPage) .technical td{border-bottom:1px solid #d5dbe2}
+:where(.productPage) .technical .table-wrap{margin-bottom:16px}
+:where(.productPage) #lightbox{width:100vw;height:100dvh;background:var(--deep);color:white;padding:16px;text-align:center}
+:where(.productPage) #lightbox button{display:flex;margin-left:auto}
+:where(.productPage) #lightbox img{max-width:100%;max-height:74dvh}
+:where(.productPage) #lightbox p{color:white}
+@media(max-width:767px){:where(.productPage) .product-profile,:where(.productPage) .technical{grid-template-columns:minmax(0,1fr);gap:14px}:where(.productPage) .technical{padding-block:28px}:where(.productPage) .trail{gap:6px;margin-bottom:18px;font-size:12px}:where(.productPage) .product-profile{margin-bottom:24px}:where(.productPage) .identity .btn{width:100%}:where(.productPage) .thumbs{gap:4px}:where(.productPage) .anchors{gap:18px}:where(.productPage) .technical td,:where(.productPage) .technical th{padding:10px}}
+
+:where(.productPage) .product-profile p{max-width:480px}

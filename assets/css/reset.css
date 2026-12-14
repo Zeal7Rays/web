@@ -1,0 +1,11 @@
+*,*::before,*::after{box-sizing:border-box}
+body,h1,h2,h3,p,dialog{margin:0}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button,dialog{padding:0;border:0;background:none}
+button,summary{cursor:pointer}
+svg{flex:none}
+[hidden]{display:none!important}
+html{scroll-padding-top:100px}
+:focus-visible{outline:3px solid var(--dark-gold);outline-offset:3px}
+footer :focus-visible,.banner :focus-visible{outline-color:var(--gold)}

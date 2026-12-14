@@ -1,0 +1,44 @@
+.company-page{--rule:#c8d1db;color:var(--navy);line-height:1.75}
+.company-page p{color:#34475d;max-width:72ch;word-break:normal}
+.company-page h2{font-size:clamp(22px,2.2vw,32px);text-wrap:balance}
+.company-page h2+p,.company-page p+p{margin-top:16px}
+.company-page .coLead,.company-page .coRow,.company-page .company-contact{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:6%;padding-block:36px;border-top:1px solid var(--rule)}
+.company-page .coLead{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);padding-top:0;align-items:center;border:0}
+.company-page .coLead p,.company-page .coIntro p:first-of-type{font-size:clamp(18px,1.5vw,22px);line-height:1.65;color:var(--navy)}
+.company-page figure{margin:0}
+.company-page img{display:block;width:100%;height:auto;object-fit:contain;max-height:310px}
+.company-page figcaption{font-size:13px;text-align:center;color:#526478;padding:8px}
+.company-page .coLead h2:before,.company-page .coIntro h2:before{content:"";display:block;width:42px;height:3px;background:var(--gold);margin-bottom:16px}
+.company-page .coLinks{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+.company-page .coLinks a{display:flex;align-items:center;gap:10px;padding:12px 0;min-height:68px;border-bottom:1px solid var(--rule);font-weight:600}
+.company-page .coLinks svg{margin-left:auto}
+.company-page .coLinks small,.company-page h2 span,.company-page li span{color:var(--dark-gold);font-weight:bold;font-size:14px;display:block;letter-spacing:.07em}
+.company-page h2 span{margin-bottom:10px}
+.company-page .coIntro{max-width:920px;padding-bottom:36px}
+.company-page .coProcess{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0;margin:0 0 40px;gap:32px;list-style:none}
+.company-page .coProcess li{border-top:2px solid var(--gold);padding-top:16px}
+.company-page .coProcess h3{font-size:21px;margin:10px 0}
+.company-page.co-quality .coProcess{grid-template-columns:repeat(2,minmax(0,1fr));background:var(--off);padding:32px}
+.company-page .coRow ul{display:flex;gap:0 20px;flex-wrap:wrap;margin:10px 0 0;padding:0;list-style:none}
+.company-page .coRow li a{display:inline-flex;align-items:center;min-height:44px;}
+.company-page .coRow .text-link{margin-right:20px}
+.company-page .coActions{display:flex;align-items:center;flex-wrap:wrap;gap:16px 32px;border-top:2px solid var(--navy);padding-top:24px}
+.company-page .coActions .btn{margin-left:auto}
+.company-page .coNotice{padding:20px;background:var(--off);border-left:4px solid var(--gold);margin-bottom:32px}
+.company-page .company-contact{max-width:1000px;margin:0 auto 32px;padding-top:0;border-top:none;border-bottom:1px solid var(--rule)}
+.company-page .company-contact dl{display:grid;grid-template-columns:30% 1fr;margin:0;gap:10px}
+.company-page dt{font-weight:600}
+.company-page dd{margin:0}
+@media(max-width:1000px){
+ .company-page .coLinks{grid-template-columns:1fr}
+ .company-page .coProcess{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ .company-page .coLead,.company-page .coRow,.company-page .company-contact,.company-page .coProcess,.company-page.co-quality .coProcess{grid-template-columns:minmax(0,1fr);gap:18px}
+ .company-page .coRow{padding-block:24px}
+ .company-page.co-quality .coProcess{padding:18px}
+ .company-page .coActions .btn{margin-left:0;width:100%}
+ .company-page .company-contact dl{grid-template-columns:minmax(0,1fr);gap:4px}
+ .company-page .company-contact dd{margin-bottom:8px}
+}
+.ceoMessage p{margin:0 0 1em;line-height:1.9}.ceoMessage strong{display:block;text-align:right;margin-top:1.4em}

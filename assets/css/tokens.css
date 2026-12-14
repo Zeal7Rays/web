@@ -1,0 +1,12 @@
+:root {
+ --navy:#0B1F3A; --deep:#061426; --gold:#C9A227; --dark-gold:#806516;
+ --white:#FFFFFF; --off:#F5F7FA; --border:#E8ECF0; --muted:#687482; --text:#161616;
+ --success:#237A57; --error:#B42318;
+ --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s6:24px; --s8:32px; --s12:48px;
+ --s16:64px; --s20:80px; --s24:96px; --s28:112px; --s32:128px;
+ --wide:1440px; --normal:1280px; --reading:800px; --pad:48px; --section:76px; --hero-title:clamp(42px,4vw,58px); --copy:16px; --leading:1.6; --band:48px; --gap:32px;
+ --font:Inter,Arial,sans-serif; --button:48px; --radius:2px; --card-radius:8px;
+ --speed:180ms; --mega:200ms; --drawer:250ms;
+}
+html[lang=ko]{--font:Pretendard,"Malgun Gothic",sans-serif}
+html[lang=ja]{--font:"Noto Sans JP",Meiryo,sans-serif}

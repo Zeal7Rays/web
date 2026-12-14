@@ -1,0 +1,8 @@
+body{font:16px/1.6 var(--font);color:var(--navy);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.25;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(30px,4vw,48px)}
+h2{font-size:clamp(28px,3vw,40px);font-weight:600}
+h3{font-size:clamp(22px,2vw,28px)}
+small{font-size:13px}
+p{color:var(--text)}
+.wordmark{font:bold 21px Arial,sans-serif;letter-spacing:-.04em}
