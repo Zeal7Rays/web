@@ -13,7 +13,7 @@ function carousel(hero) {
     pause.classList.toggle('paused', paused);
     pause.setAttribute('aria-label', paused ? pause.dataset.play : pause.dataset.pause);
     if (paused || document.hidden || motion.matches || mouseInside || keyboardFocus) return;
-    timer = setTimeout(() => show(index + 1), 7000);
+    timer = setTimeout(() => show(index + 1), 4000);
   }
   function show(next) {
     index = (next + slides.length) % slides.length;
