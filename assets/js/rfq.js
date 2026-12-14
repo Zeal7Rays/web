@@ -1,4 +1,4 @@
-import {envelope, submit as locked} from './formspree.js';
+import {envelope, submit as locked} from './formspree.js?v=ad7a274a13889a34';
 
 const by = id => document.getElementById(id);
 const {products,order=[],labels:t,pending,home,mode,view} = JSON.parse(by('rfqConfig').textContent);
