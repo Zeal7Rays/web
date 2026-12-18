@@ -1,6 +1,6 @@
 const $=id=>document.getElementById(id);
 const root=$('catalog'), {scope,base,source}=root.dataset, size=Number(root.dataset.size);
-const {t,d,names,industries,request,empty}=JSON.parse($('labels').textContent);
+const {t,d,names,industries,industryOrder,request,empty}=JSON.parse($('labels').textContent);
 const lang=document.documentElement.lang;
 const normalize=s=>s.normalize('NFKC').toLowerCase().trim().replace(/\s+/gu,' ');
 const el=(tag,text)=>{
@@ -72,8 +72,9 @@ function catalog(data){
     toggle.setAttribute('aria-expanded','true');
     toggle.onclick=()=>{list.hidden=!list.hidden;toggle.setAttribute('aria-expanded',String(!list.hidden))};
     legend.append(toggle);field.append(legend,list);
-    options[k]=[...new Set(rows.flatMap(r=>values(r,k)))];
+    options[k]=k==='industry'&&t.industryFallback?(industryOrder||Object.keys(industries)):[...new Set(rows.flatMap(r=>values(r,k)))];
     if(k==='element')options[k].sort((a,b)=>Number(b==='W')-Number(a==='W')||collator.compare(a,b));
+    else if(k==='industry'&&t.industryFallback){} 
     else if(k!=='category')options[k].sort(collator.compare);
     else options[k]=[...root.querySelectorAll('.categories a')].map(a=>a.pathname.split('/').at(-2)).filter(v=>options[k].includes(v));
     for(const v of options[k]){
@@ -95,13 +96,14 @@ function catalog(data){
     for(const k of groups){
       const selected=new Set(params.getAll(k));
       filters[k]=options[k].filter(v=>selected.has(v));
+      if(k==='industry'&&t.industryFallback)filters[k].push(...[...selected].filter(v=>!options[k].includes(v)).slice(0,12));
     }
     $('q').value=q;render('replaceState');
   }
   function query(n){
     const params=new URLSearchParams();
     if(q)params.set('q',q);
-    for(const k of groups)for(const v of options[k])if(filters[k].includes(v))params.append(k,v);
+    for(const k of groups)for(const v of filters[k])params.append(k,v);
     if(sort!=='recommended')params.set('sort',sort);
     if(n>1)params.set('page',n);
     return params.size?'?'+params:'';
@@ -131,7 +133,17 @@ function catalog(data){
     const start=(page-1)*size;
     $('sort').value=sort;
     $('count').textContent=t.results+' · '+(total?start+1:0)+'–'+Math.min(total,start+size)+' / '+total;
-    $('cards').replaceChildren(...result.slice(start,start+size).map(product));
+    $('cards').replaceChildren(...result.slice(start,start+size).map((r,i)=>{
+      const card=product(r,i);
+      if(t.upstream&&filters.industry.some(k=>r.industryRoles?.[k]==='upstream'))
+        card.querySelector('.openDetail')?.parentElement.after(el('small',t.upstream));
+      return card;
+    }));
+    const industryTitle=$('industryTitle');
+    if(industryTitle){
+      industryTitle.hidden=!filters.industry.length;
+      industryTitle.textContent=t.industry+' · '+filters.industry.map(v=>industries[v]||t.unknownIndustry||v).join(' / ');
+    }
     $('empty').hidden=!!total;
     $('empty').textContent=rows.length?t.none:empty;
     $('chips').replaceChildren();
@@ -150,6 +162,8 @@ function catalog(data){
         if(b.box.checked)chip(label(k,b.v)+' ×',()=>{filters[k]=filters[k].filter(x=>x!==b.v)});
       }
     }
+    for(const v of filters.industry.filter(v=>!options.industry.includes(v)))
+      chip((t.unknownIndustry||v)+' ×',()=>{filters.industry=filters.industry.filter(x=>x!==v)});
     if($('chips').childElementCount||sort!=='recommended')chip(t.reset,()=>{
       $('q').value='';sort='recommended';for(const k of groups)filters[k]=[];
     });
@@ -210,6 +224,7 @@ function catalog(data){
   read();
   for(const id of ['actions','facets','tools'])$(id).hidden=false;
   root.dataset.ready='true';
+  if($('industryFallback'))$('industryFallback').hidden=true;
   if(location.hash==='#q')$('q').focus();
 }
 fetch(source).then(response=>{

@@ -70,7 +70,7 @@ html[lang=ko] #main{word-break:keep-all}
 @media(max-width:359px){.families{grid-template-columns:minmax(0,1fr)}}
 
 
-#industries li a{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:3px 12px}
+#industries li a{min-height:44px;display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:3px 12px}
 #industries li svg{grid-area:1/2/3/3}
 #industries li span,#sourcing p,.dark p{display:block;font-size:var(--copy);line-height:var(--leading);font-weight:400}
 #industries li span,#sourcing p{color:#445368}
@@ -112,8 +112,8 @@ html[lang=ko] #main{word-break:keep-all}
 .widePhoto picture{display:block;width:100%;height:100%}
 #main .widePhoto img{width:100%;height:100%;object-fit:contain;object-position:right center}
 .heroText{z-index:1;align-self:center;margin-left:var(--edge);width:calc(46% - var(--edge));padding:36px 0 98px}
-.heroText :is(h1,h2){font-size:clamp(30px,3.9vw,58px);font-weight:700;line-height:1.08;letter-spacing:-.035em;text-wrap:balance}
-.heroText p{font-size:clamp(15px,1.25vw,19px);color:#e0e7ef;max-width:440px;margin:18px 0 0}
+.heroText :is(h1,h2){font-size:clamp(30px,3.9vw,56px);font-weight:700;line-height:1.08;letter-spacing:-.035em;text-wrap:balance}
+.heroText p{font-size:clamp(15px,1.25vw,18px);color:#e0e7ef;max-width:440px;margin:18px 0 0}
 .heroText .btn{margin-top:26px;gap:24px}
 .plain .heroText{padding-block:var(--band);width:auto}
 .controls{display:flex;align-items:center;position:absolute;bottom:clamp(14px,2vw,36px);left:var(--edge);gap:4px;z-index:2}
@@ -155,3 +155,6 @@ html[lang=ko] #main{word-break:keep-all}
 @media(prefers-reduced-motion:reduce){.slide{transition:none}}
 
 #main .heroNotice{padding-block:10px;font-size:13px;line-height:1.5;color:#465568;text-align:end}
+
+
+#industries li strong{font-size:clamp(18px,1.55vw,22px);line-height:1.35}

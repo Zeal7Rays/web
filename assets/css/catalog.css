@@ -35,7 +35,7 @@ body:has(#catalog) .banner .wrap{padding-block:32px}
 .thumb{display:grid;place-items:center;aspect-ratio:4/3;background:var(--off);color:#56687c;font-size:clamp(18px,2vw,32px);margin-bottom:14px;font-weight:600;text-align:center}
 .thumb img{display:block;background:white;object-position:center;width:100%;height:100%;object-fit:contain;border:1px solid var(--border)}
 .product small{color:var(--dark-gold);font-size:12px;font-weight:600}
-.product h2{font-size:clamp(17px,1.35vw,21px);line-height:1.28;margin:6px 0;letter-spacing:-.02em}
+.product h2{font-size:clamp(17px,1.25vw,18px);line-height:1.28;margin:6px 0;letter-spacing:-.02em}
 .product p{color:#46576b;font-size:14px}
 .product div>a{display:inline-flex;align-items:center;min-height:44px;margin-right:12px}
 #cards.list{display:block}
@@ -109,3 +109,9 @@ body:has(#catalog) .banner .wrap{padding-block:22px}
 #cards:not(.list) .openDetail span{left:var(--inset)}
 #cards:not(.list) .thumb img{border:none}
 #cards:not(.list) .illustrative{top:0;left:0}
+
+
+#industryTitle{font-weight:650;color:var(--navy);margin:12px 0 4px;line-height:1.45}
+.industry-fallback{font-size:15px;line-height:1.6;color:var(--muted);padding-bottom:14px}
+#chips button{min-height:36px}
+@media(max-width:767px){#chips button{min-height:44px}}

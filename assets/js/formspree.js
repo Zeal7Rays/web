@@ -1,4 +1,4 @@
-// Bundled only by the production builder. Testing hosts never submit.
+// Bundled only by the production builder. All HTTPS deployments share the same endpoint.
 const endpoint='https://formspree.io/f/xqeoydbn';
 export function envelope(req,message){
  return {message, email:req.details.email, company:req.details.company,
@@ -8,7 +8,7 @@ export function envelope(req,message){
    request_id:req.request_id, language:req.locale, consent_version:req.consent_version};
 }
 export async function submit(body){
- if(!['https://www.z7rays.com','https://z7rays.com'].includes(location.origin))throw Error('local');
+ if(location.protocol!=='https:')throw Error('local');
  const response=await fetch(endpoint,{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},
   body:JSON.stringify(body),credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:AbortSignal.timeout(19000)});
  if(!response.ok)throw Error('rejected');

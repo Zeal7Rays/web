@@ -14,7 +14,7 @@
 :where(.productPage) #caption,:where(.productPage) figcaption,:where(.productPage) .source,:where(.productPage) .caution{font-size:14px;color:#536276;padding-block:12px}
 :where(.productPage) .identity{padding-top:12px}
 :where(.productPage) .family{font-size:13px;letter-spacing:.09em;text-transform:uppercase;font-weight:bold;color:var(--dark-gold)}
-:where(.productPage) .identity h1{margin-top:14px;font-size:clamp(32px,3.5vw,52px);line-height:1.12}
+:where(.productPage) .identity h1{margin-top:14px;font-size:clamp(28px,3.4vw,40px);line-height:1.12}
 :where(.productPage) .identity h1:after{content:"";display:block;width:56px;height:3px;background:var(--gold);margin:24px 0}
 :where(.productPage) .symbols{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-weight:600}
 :where(.productPage) .symbols span{display:inline-block;background:var(--navy);color:white;padding:6px 14px;font-size:22px}
@@ -48,3 +48,7 @@
 @media(max-width:767px){:where(.productPage) .product-profile,:where(.productPage) .technical{grid-template-columns:minmax(0,1fr);gap:14px}:where(.productPage) .technical{padding-block:28px}:where(.productPage) .trail{gap:6px;margin-bottom:18px;font-size:12px}:where(.productPage) .product-profile{margin-bottom:24px}:where(.productPage) .identity .btn{width:100%}:where(.productPage) .thumbs{gap:4px}:where(.productPage) .anchors{gap:18px}:where(.productPage) .technical td,:where(.productPage) .technical th{padding:10px}}
 
 :where(.productPage) .product-profile p{max-width:480px}
+
+
+:where(.productPage) .technical table{font-size:15px;font-variant-numeric:tabular-nums}
+@media(max-width:767px){:where(.productPage) .technical table{font-size:14px}}
